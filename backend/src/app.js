@@ -20,8 +20,11 @@ app.set("views", path.join(__dirname, "../views")
 app.use(express.urlencoded({ extended: true }))
 
 app.use(cors({
-    origin: "http://localhost:5173",
-    credentials: true
+  origin: [
+    "http://localhost:5173",
+    "https://fs-sarthak-journal-project.vercel.app"
+  ],
+  credentials: true
 }));
 
 app.use('/api/auth', authRoutes)
